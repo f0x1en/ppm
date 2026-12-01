@@ -4,7 +4,7 @@ For a transplant unit that is willing to check, on its own past patients, whethe
 
 | File | What it is |
 |---|---|
-| `proposal.md`, `proposal_fa.md` | one page for the unit (English, Persian) |
+| `proposal.md` | one page for the unit |
 | `data_template.csv` | the only data needed: 4 columns, one row per patient per day |
 | `ethics.md` | what the unit would need from its ethics committee |
 | `../scripts/analyse_unit_data.R` | the analysis; runs on the unit's own computer |
