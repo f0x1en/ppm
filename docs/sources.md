@@ -52,3 +52,16 @@ the platform is now sold as Optim.AI by KYAN Technologies (Rashid, a QPOP author
 All further hits are from the same authors (Rashid, Lim, Chan, Chow), and most are conference abstracts, for example
 Cancer Res 2025 abstract 7214 ("real-world concordance", doi 10.1158/1538-7445.am2025-7214) and Cancer Res 2026 abstract 2517 (doi 10.1158/1538-7445.am2026-2517).
 Conference abstracts are not peer-reviewed full papers and give too little detail to check.
+
+## Open per-patient tacrolimus data (dose + trough by day): search 2026-12-01
+
+Needed to test per-patient dosing rules on real patients instead of virtual ones. Search: PubMed MCP, web, PMC open-data bucket, PhysioNet.
+
+| Source | Access | What is there | Usable? |
+|---|---|---|---|
+| MIMIC-IV v3 (PhysioNet, Beth Israel Deaconess, Boston) | credentialed: free, needs CITI course + data use agreement, done by a person | lab `itemid` 50986 "tacroFK" (blood trough); doses in `prescriptions` and `emar` | **best lead**; size not known until access |
+| MIMIC-IV demo 2.2 (100 patients) | open (ODbL), physionet.org/content/mimic-iv-demo | 1 patient with 41 tacrolimus levels over 11 months; 11 overlapping prescription rows, no tacrolimus rows in `emar` | enough to build and test the data pipeline, not to judge rules |
+| Liyanage 2026, kidney transplant tremor study, Front Transplant, doi 10.3389/frtra.2026.1870210, PMC13391576 (CC BY) | open | 69 patients, dose + trough every 2nd day for 8 weeks; text says the data are in "Supplementary Data Sheet S1" | **no**: the only published supplement (publisher and PMC) is a 3-page methods PDF; Data Sheet S1 is missing |
+| Yu 2026, Michigan kidney cohort, Br J Clin Pharmacol, doi 10.1002/bcp.70448, PMC13206353 | on request | 4311 troughs, 1624 patients, first week | no (request only) |
+| Tan 2023, Khong 2025 (CURATE.AI) | on request | per-patient daily dose/trough | no; Khong source data have per-patient summaries only |
+| R packages: posologyr, mapbayr, nlmixr2data, EHR | open | no tacrolimus trough series found (EHR has 2-row examples) | no |
