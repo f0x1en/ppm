@@ -51,7 +51,7 @@ def tacrolimus_rules():
     ax.text(1.01, 38.4, "trial,\nstandard care\n38.4%", transform=tr, va="center", fontsize=8, color=MUTED)
     ax.text(1.01, 24.2, "trial,\nCURATE.AI linear\n24.2%", transform=tr, va="center", fontsize=8, color=MUTED)
     ax.set_xticks(range(len(sc)), sc)
-    ax.set_ylabel("% days far (>2 ng/mL) off target, days 4-14")
+    ax.set_ylabel("% days far (>2 ng/mL) off target, day 4 to discharge")
     ax.set_title("Virtual tacrolimus patients: days far off target, by dosing rule")
     ax.legend(title="rule", frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.08))
     save(fig, "tacrolimus_rules.png")
@@ -107,7 +107,7 @@ def khong_deviation():
         pos += 0.5
     ax.set_xticks([t[0] for t in ticks], [t[1] for t in ticks], fontsize=8)
     ax.set_ylabel("average daily deviation (ng/mL)")
-    ax.set_title("Khong 2025 trial: less time below range, more time above")
+    ax.set_title("Khong 2025 trial: smaller deviation below range, larger above")
     save(fig, "khong_deviation.png")
 
 
@@ -176,6 +176,33 @@ def aml_funnel():
     save(fig, "aml_funnel.png")
 
 
+def unit_demo():
+    P = pd.read_csv(ROOT / "outreach/demo_report/predictions.csv").dropna(subset=["predicted"])
+    rules = ["same", "proportional", "linear2", "quadratic", "bayes"]
+    common = P.groupby(["patient_id", "day"]).rule.transform("size") == len(rules)
+    P = P[common]
+    lim = 10
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    rng = np.random.default_rng(0)
+    for i, r in enumerate(rules):
+        e = P.loc[P.rule == r, "error"].to_numpy()
+        y = len(rules) - 1 - i
+        ax.boxplot(np.clip(e, -lim, lim), positions=[y], orientation="horizontal", widths=0.5, showfliers=False,
+                   medianprops=dict(color=INK), boxprops=dict(color=MUTED), whiskerprops=dict(color=MUTED), capprops=dict(color=MUTED))
+        inside = np.abs(e) <= lim
+        ax.scatter(e[inside], y + rng.uniform(-0.15, 0.15, inside.sum()), s=8, color=C[0], alpha=0.5, zorder=3)
+        off = (~inside).sum()
+        rmse = np.sqrt(np.mean(e ** 2))
+        ax.text(lim + 0.3, y, f"RMSE {rmse:.2f}" + (f"\n{off} beyond +-{lim}" if off else ""), va="center", fontsize=8, color=INK)
+    ax.axvspan(-1.5, 2, color="#e4e3df", alpha=0.6, zorder=0)
+    ax.axvline(0, color=MUTED, lw=1)
+    ax.set_xlim(-lim, lim)
+    ax.set_yticks(range(len(rules)), rules[::-1])
+    ax.set_xlabel("observed - predicted next trough (ng/mL); grey band = acceptable (-1.5 to +2)")
+    ax.set_title(f"Virtual patients: next-trough prediction error, same {P[P.rule == 'same'].shape[0]} days per rule")
+    save(fig, "unit_demo_prediction_error.png")
+
+
 if __name__ == "__main__":
-    for f in (tacrolimus_rules, calibration, khong_deviation, decrease_vs_quadratic, aml_funnel):
+    for f in (tacrolimus_rules, calibration, khong_deviation, decrease_vs_quadratic, aml_funnel, unit_demo):
         f()

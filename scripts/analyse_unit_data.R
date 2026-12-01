@@ -99,10 +99,10 @@ png(file.path(OUT, "prediction_error.png"), 900, 520, res = 120)
 par(mar = c(4, 11, 2, 1))
 E <- lapply(rev(RULES), function(r) P$error[P$rule == r & key %in% common])
 off <- sapply(E, function(e) sum(abs(e) > 10))
-boxplot(E, horizontal = TRUE, las = 1, ylim = c(-10, 10), names = sprintf("%s%s", rev(RULES), ifelse(off > 0, sprintf(" (%d off scale)", off), "")),
+boxplot(lapply(E, pmax, -10) |> lapply(pmin, 10), horizontal = TRUE, las = 1, ylim = c(-10, 10), yaxs = "i", names = sprintf("%s%s", rev(RULES), ifelse(off > 0, sprintf(" (%d off scale)", off), "")),
         xlab = "observed - predicted next trough (ng/mL)", col = "grey90", outline = TRUE)
 abline(v = c(-1.5, 2), lty = 2, col = "grey40"); abline(v = 0, col = "grey40")
-title(sprintf("Next-trough prediction error, same %d days for every rule; dashed = acceptable band", length(common)), font.main = 1, cex.main = 0.9)
+title(sprintf("Prediction error, same %d days per rule (dashed: acceptable band)", length(common)), font.main = 1, cex.main = 0.9)
 invisible(dev.off())
 
 f <- function(v) format(v, nsmall = 2)

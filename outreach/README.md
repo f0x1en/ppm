@@ -35,6 +35,8 @@ Needs R with `posologyr` (CRAN). About 1 second per patient-day (the Bayesian fi
 `demo_data.csv`: 30 virtual patients from `data/tacrolimus_sim.csv` (scenario `calibrated`, dosed by the proportional rule; see `dosing/calibration.ipynb`). So "usual care" in the demo report is the proportional rule, not real care.
 The virtual patients are drawn from the same population model that the `bayes` rule uses, so `bayes` is favoured by construction. Only real records can show whether it wins.
 
+![Prediction error on virtual patients](../figures/unit_demo_prediction_error.png)
+
 Demo result (120 days where every rule could predict):
 
 | Rule | RMSE (ng/mL) | % within -1.5/+2 |
