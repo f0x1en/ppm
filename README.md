@@ -69,6 +69,7 @@ Open questions and the data still missing are in `docs/gaps.md`.
 - `docs/curate_notes.md` notes on the six CURATE.AI dosing studies.
 - `docs/sources.md` every paper used, and how much of it was read.
 - `docs/mm2018_notes.md` page-referenced notes on the myeloma paper.
+- `docs/analysis_plan.md` pre-specified analysis for real per-patient tacrolimus records (written before any were seen).
 - `docs/gaps.md` what cannot be checked yet, and how to get it.
 - `sim/curate_sim.ipynb` simulation of single-patient quadratic dose finding, plus early case notes.
 - `figures/` static PNGs shown in this README, made by `scripts/make_figures.py` from `data/`.

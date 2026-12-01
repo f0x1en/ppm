@@ -39,13 +39,15 @@ The virtual patients are drawn from the same population model that the `bayes` r
 
 Demo result (120 days where every rule could predict):
 
-| Rule | RMSE (ng/mL) | % within -1.5/+2 |
-|---|---|---|
-| same (do nothing) | 2.00 | 61.7 |
-| proportional (CURATE.AI linear, Khong 2025) | 2.09 | 73.3 |
-| linear2 (CURATE.AI 2-point line, Tan 2023) | 7.75 | 53.3 |
-| quadratic (CURATE.AI) | 3.07 | 65.0 |
-| bayes (posologyr, Bai 2024 model) | 1.61 | 80.0 |
+| Rule | RMSE (ng/mL) | RMSE minus `same` (95% CI by patient) | Verdict | % within -1.5/+2 |
+|---|---|---|---|---|
+| same (do nothing) | 2.00 | - | baseline | 61.7 |
+| proportional (CURATE.AI linear, Khong 2025) | 2.09 | 0.09 (-0.33 to 0.73) | not distinguishable | 73.3 |
+| linear2 (CURATE.AI 2-point line, Tan 2023) | 7.75 | 5.75 (0.91 to 12.42) | worse | 53.3 |
+| quadratic (CURATE.AI) | 3.07 | 1.07 (0.02 to 2.55) | worse | 65.0 |
+| bayes (posologyr, Bai 2024 model) | 1.61 | -0.39 (-0.54 to -0.18) | beats baseline | 80.0 |
+
+Verdict rules are fixed in advance in `docs/analysis_plan.md`.
 
 The 2-point line from Tan 2023 is the worst predictor here, worse than doing nothing: when the two doses are close, the line's slope is mostly measurement noise. Tan 2023 reported 47% of predictions within the band on real children; the demo gives 53%.
 

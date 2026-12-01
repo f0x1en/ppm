@@ -303,3 +303,5 @@ def test_unit_demo_report():
     assert list(s.index) == ["same", "proportional", "linear2", "quadratic", "bayes"]
     assert not s.isna().any().any() and (s.n_common_days == s.n_common_days.iloc[0]).all()
     assert s.rmse["bayes"] < s.rmse["same"] < s.rmse["linear2"]   # virtual patients: bayes favoured by construction
+    assert (s.ci_low <= s.rmse_minus_same).all() and (s.rmse_minus_same <= s.ci_high).all()
+    assert s.verdict["bayes"] == "beats baseline" and s.verdict["linear2"] == "worse than baseline"

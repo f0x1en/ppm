@@ -62,12 +62,12 @@ pred_bayes <- function(D, O, d, ok) {                     # ok: which of the n t
 RULES <- c("same", "proportional", "linear2", "quadratic", "bayes")
 
 x <- read.csv(IN); x <- x[order(x$patient_id, x$day), ]
-res <- list()
-for (p in unique(x$patient_id)) {
+one_patient <- function(p) {
+  res <- list()
   s <- x[x$patient_id == p, ]
   if (any(diff(s$day) != 1) || anyNA(s$dose_mg)) { message("patient ", p, ": days or doses missing, analysed up to the first gap") }
   s <- s[seq_len(min(c(which(is.na(s$dose_mg)), which(diff(s$day) != 1) + 1, nrow(s) + 1)) - 1), ]
-  if (nrow(s) < 3) next
+  if (nrow(s) < 3) return(NULL)
   D <- s$dose_mg; O <- c(s$trough_ng_ml[-1], NA)          # O[n]: trough the morning after dose D[n]
   for (n in 2:(length(D) - 1)) {
     if (is.na(O[n + 1])) next
@@ -80,8 +80,10 @@ for (p in unique(x$patient_id)) {
     res[[length(res) + 1]] <- data.frame(patient_id = p, day = s$day[n + 1], dose_mg = D[n + 1],
                                          observed = O[n + 1], rule = names(pr), predicted = unname(pr))
   }
+  do.call(rbind, res)
 }
-P <- do.call(rbind, res); P$error <- P$observed - P$predicted
+CORES <- as.integer(Sys.getenv("NCORES", max(1, parallel::detectCores() - 1)))
+P <- do.call(rbind, parallel::mclapply(unique(x$patient_id), one_patient, mc.cores = CORES)); P$error <- P$observed - P$predicted
 write.csv(P, file.path(OUT, "predictions.csv"), row.names = FALSE)
 
 key <- paste(P$patient_id, P$day); common <- names(which(table(key[!is.na(P$predicted)]) == length(RULES)))
@@ -92,6 +94,16 @@ S <- do.call(rbind, lapply(RULES, function(r) {
   data.frame(rule = r, days_available = length(a), t(round(summ(c0), 2)))
 }))
 names(S)[3] <- "n_common_days"
+# RMSE difference to the `same` baseline, 95% CI by resampling patients (common days only)
+C <- P[key %in% common, ]; ids <- unique(C$patient_id); set.seed(1)
+rmse_diff <- function(w) {                                  # w: patient ids, possibly repeated
+  d <- C[unlist(lapply(w, function(i) which(C$patient_id == i))), ]
+  b <- sqrt(mean(d$error[d$rule == "same"]^2)); sapply(RULES, function(r) sqrt(mean(d$error[d$rule == r]^2)) - b)
+}
+B <- replicate(2000, rmse_diff(sample(ids, replace = TRUE)))
+S$rmse_minus_same <- round(rmse_diff(ids), 2)
+S$ci_low <- round(apply(B, 1, quantile, 0.025), 2); S$ci_high <- round(apply(B, 1, quantile, 0.975), 2)
+S$verdict <- ifelse(S$rule == "same", "baseline", ifelse(S$ci_high < 0, "beats baseline", ifelse(S$ci_low > 0, "worse than baseline", "not distinguishable")))
 write.csv(S, file.path(OUT, "summary.csv"), row.names = FALSE)
 
 tr <- x$trough_ng_ml[!is.na(x$trough_ng_ml)]
@@ -114,8 +126,10 @@ md <- c("# Tacrolimus dosing rules on this unit's records", "",
   sprintf("- More than 2 ng/mL outside the range: %.1f%%.", 100 * mean(tr < LO - 2 | tr > HI + 2)), "",
   "## How well each rule predicts the next trough", "",
   sprintf("Compared on the %d days where every rule could make a prediction. Error = observed - predicted. 'Acceptable' = error from -1.5 to +2 ng/mL (Tan 2023).", length(common)), "",
-  "| Rule | Days it could predict | Mean error | RMSE | Mean abs. error | % acceptable |", "|---|---|---|---|---|---|",
-  sprintf("| %s | %d | %s | %s | %s | %s |", S$rule, S$days_available, f(S$mean_error), f(S$rmse), f(S$mae), f(S$pct_acceptable)), "",
+  "| Rule | Days it could predict | Mean error | RMSE | Mean abs. error | % acceptable | RMSE minus `same` (95% CI by patient) | Verdict |", "|---|---|---|---|---|---|---|---|",
+  sprintf("| %s | %d | %s | %s | %s | %s | %s (%s to %s) | %s |", S$rule, S$days_available, f(S$mean_error), f(S$rmse), f(S$mae), f(S$pct_acceptable),
+          f(S$rmse_minus_same), f(S$ci_low), f(S$ci_high), S$verdict), "",
+  sprintf("CI: %d patients resampled with replacement, 2000 times. 'Beats baseline' = whole CI below 0 (pre-specified in docs/analysis_plan.md).", length(ids)), "",
   "![prediction error](prediction_error.png)", "",
   "Rules: `same` = next trough equals the last one (do-nothing baseline); `proportional` = trough scales with dose (CURATE.AI linear variant, Khong 2025);",
   "`linear2` = line through the last 2 different doses (CURATE.AI, Tan 2023); `quadratic` = CURATE.AI quadratic, needs 3 different doses;",
