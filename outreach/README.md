@@ -46,3 +46,14 @@ Demo result (120 days where every rule could predict):
 | bayes (posologyr, Bai 2024 model) | 1.61 | 80.0 |
 
 The 2-point line from Tan 2023 is the worst predictor here, worse than doing nothing: when the two doses are close, the line's slope is mostly measurement noise. Tan 2023 reported 47% of predictions within the band on real children; the demo gives 53%.
+
+## Same analysis on MIMIC-IV (no hospital needed)
+
+MIMIC-IV (PhysioNet, credentialed: free after the CITI course and a data use agreement) has tacrolimus troughs and charted administrations.
+
+```sh
+.venv/bin/python scripts/mimic_to_template.py <mimic-iv>/hosp mimic.csv      # keep mimic.csv local: licence forbids sharing
+R_LIBS_USER=~/R/library Rscript scripts/analyse_unit_data.R mimic.csv mimic_report 5 10
+```
+
+Doses come from eMAR (given doses). Tested on the open MIMIC-IV demo: its one tacrolimus patient predates eMAR, so the converter finds 0 admissions by default. With `--orders` it uses prescription orders instead, and those give implausible doses (overlapping orders), so `--orders` is only a pipeline test. MIMIC is not a transplant registry: day 1 is the first tacrolimus dose of the admission, not the transplant day, and target ranges vary (the demo lab comment says 5-20 early post-transplant).
