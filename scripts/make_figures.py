@@ -203,6 +203,28 @@ def unit_demo():
     save(fig, "unit_demo_prediction_error.png")
 
 
+def published_case():
+    P = pd.read_csv(ROOT / "dosing/published_cases_report/predictions.csv")
+    P = P[P.patient_id == "liver_PMC11375944"].pivot_table(index=["day", "dose_mg", "observed"], columns="rule", values="predicted").reset_index()
+    P["trough_day"] = P.day + 1                                  # row = dose day; trough measured next morning
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 5.2), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
+    ax1.axhspan(5, 7, color="#e4e3df", alpha=0.7, zorder=0)
+    d = pd.read_csv(DATA / "published_cases_tacrolimus.csv")
+    d = d[d.patient_id == "liver_PMC11375944"]
+    ax1.plot(d.day, d.trough_ng_ml, "-o", color=INK, lw=2, ms=5, label="measured trough", zorder=4)
+    for r, c, m in (("same", C[2], "s"), ("proportional", C[1], "^"), ("bayes", C[0], "D")):
+        ax1.plot(P.trough_day, P[r], ls="none", marker=m, ms=6, color=c, label=f"{r} predicted", zorder=3)
+    ax1.set_ylabel("trough (ng/mL)")
+    ax1.legend(frameon=False, ncol=2, fontsize=8, loc="upper left")
+    ax1.set_title("Real liver-transplant patient (PMC11375944): Bayesian fit lags as clearance rises")
+    ax1.text(d.day.max() + 0.9, 6, "target\n5-7", fontsize=8, color=MUTED, va="center")
+    ax2.bar(d.day, d.dose_mg, color="#a3a29d", width=0.6)
+    ax2.set_xticks(range(int(d.day.min()), int(d.day.max()) + 2))
+    ax2.set_ylabel("dose (mg/day)")
+    ax2.set_xlabel("day after transplant (dose bar on the day given; trough the next morning)")
+    save(fig, "published_case_liver.png")
+
+
 if __name__ == "__main__":
-    for f in (tacrolimus_rules, calibration, khong_deviation, decrease_vs_quadratic, aml_funnel, unit_demo):
+    for f in (tacrolimus_rules, calibration, khong_deviation, decrease_vs_quadratic, aml_funnel, unit_demo, published_case):
         f()

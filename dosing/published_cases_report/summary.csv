@@ -1,0 +1,6 @@
+"rule","days_available","n_common_days","mean_error","rmse","mae","pct_acceptable","rmse_minus_same","ci_low","ci_high","verdict"
+"same",21,15,-0.19,2.14,1.76,53.33,0,0,0,"baseline"
+"proportional",20,15,-0.53,4.13,3.45,26.67,1.99,1.99,1.99,"too few patients"
+"linear2",20,15,-0.78,3.73,2.52,66.67,1.6,1.6,1.6,"too few patients"
+"quadratic",16,15,-1.17,2.47,1.7,46.67,0.34,0.34,0.34,"too few patients"
+"bayes",21,15,-4.7,7.56,5.84,20,5.43,5.43,5.43,"too few patients"

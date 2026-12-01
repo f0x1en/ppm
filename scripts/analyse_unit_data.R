@@ -40,7 +40,7 @@ trough <- function(doses, cl, v, ka, day) {               # same analytic trough
   sum(amt[m] * ka / (v * (ka - k)) * (exp(-k * dt[m]) - exp(-ka * dt[m])))
 }
 pred_same <- function(D, O, d) O[length(O)]
-pred_prop <- function(D, O, d) O[length(O)] * d / D[length(D)]
+pred_prop <- function(D, O, d) if (D[length(D)] > 0) O[length(O)] * d / D[length(D)] else NA
 pred_lin2 <- function(D, O, d) {
   n <- length(D); j <- which(D[seq_len(n - 1)] != D[n])
   if (!length(j)) return(NA); j <- max(j)
@@ -103,7 +103,7 @@ rmse_diff <- function(w) {                                  # w: patient ids, po
 B <- replicate(2000, rmse_diff(sample(ids, replace = TRUE)))
 S$rmse_minus_same <- round(rmse_diff(ids), 2)
 S$ci_low <- round(apply(B, 1, quantile, 0.025), 2); S$ci_high <- round(apply(B, 1, quantile, 0.975), 2)
-S$verdict <- ifelse(S$rule == "same", "baseline", ifelse(S$ci_high < 0, "beats baseline", ifelse(S$ci_low > 0, "worse than baseline", "not distinguishable")))
+S$verdict <- ifelse(S$rule == "same", "baseline", ifelse(length(ids) < 10, "too few patients", ifelse(S$ci_high < 0, "beats baseline", ifelse(S$ci_low > 0, "worse than baseline", "not distinguishable"))))
 write.csv(S, file.path(OUT, "summary.csv"), row.names = FALSE)
 
 tr <- x$trough_ng_ml[!is.na(x$trough_ng_ml)]

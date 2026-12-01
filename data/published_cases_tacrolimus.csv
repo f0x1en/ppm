@@ -1,0 +1,30 @@
+patient_id,day,dose_mg,trough_ng_ml,source,note
+liver_PMC11375944,3,2,3.5,"PMC11375944 Table 2 (CC BY), POD 3",liver transplant; target 5-7
+liver_PMC11375944,4,3,8.1,"PMC11375944 Table 2, POD 4",
+liver_PMC11375944,5,3.5,8.5,"PMC11375944 Table 2, POD 5",
+liver_PMC11375944,6,1,9.1,"PMC11375944 Table 2, POD 6",
+liver_PMC11375944,7,1.5,7.2,"PMC11375944 Table 2, POD 7",
+liver_PMC11375944,8,1,6.4,"PMC11375944 Table 2, POD 8",
+liver_PMC11375944,9,1.5,6.7,"PMC11375944 Table 2, POD 9",
+liver_PMC11375944,10,2.5,5.4,"PMC11375944 Table 2, POD 10",
+liver_PMC11375944,11,6,7.9,"PMC11375944 Table 2, POD 11",
+liver_PMC11375944,12,7,9.1,"PMC11375944 Table 2, POD 12",
+liver_PMC11375944,13,7,9.2,"PMC11375944 Table 2, POD 13",
+liver_PMC11375944,14,5.5,9.4,"PMC11375944 Table 2, POD 14",
+liver_PMC11375944,15,2.5,12.2,"PMC11375944 Table 2, POD 15",
+liver_PMC11375944,16,1,8,"PMC11375944 Table 2, POD 16","table: '1/hold p.m. dose', read as 1 mg that day"
+liver_PMC11375944,17,0,4.4,"PMC11375944 Table 2, POD 17","table: 'Hold 2 doses', read as 0 mg"
+liver_PMC11375944,18,2,3.7,"PMC11375944 Table 2, POD 18",
+liver_PMC11375944,19,5,5,"PMC11375944 Table 2, POD 19",
+liver_PMC11375944,20,6,7.7,"PMC11375944 Table 2, POD 20",
+liver_PMC11375944,21,5.5,5.6,"PMC11375944 Table 2, POD 21",
+liver_PMC11375944,22,5.5,7.6,"PMC11375944 Table 2, POD 22",
+kidney_paxlovid_PMC9272856,10,3,,"PMC9272856 Table 1, 10 Jan 2022",kidney transplant; nirmatrelvir/ritonavir 11-12 Jan; levels standardized to hematocrit 45%
+kidney_paxlovid_PMC9272856,11,1,,"PMC9272856 Table 1, 11 Jan","level 10 taken after the morning dose, not a trough: left empty"
+kidney_paxlovid_PMC9272856,12,2,13.6,"PMC9272856 Table 1, 12 Jan",
+kidney_paxlovid_PMC9272856,13,2,48.5,"PMC9272856 Table 1, 13 Jan",
+kidney_paxlovid_PMC9272856,14,1,92.4,"PMC9272856 Table 1, 14 Jan",
+kidney_paxlovid_PMC9272856,15,0.5,85.8,"PMC9272856 Table 1, 15 Jan",
+kidney_paxlovid_PMC9272856,16,0.5,62,"PMC9272856 Table 1, 16 Jan",
+kidney_paxlovid_PMC9272856,17,0,,"PMC9272856 Table 1, 17 Jan",
+kidney_paxlovid_PMC9272856,18,0,14.9,"PMC9272856 Table 1, 18 Jan",

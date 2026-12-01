@@ -55,4 +55,4 @@ For each rule: RMSE minus the RMSE of `same`, with a 95% CI from 2000 bootstrap 
 
 ## Changes after data were seen
 
-None yet.
+- 2026-12-01, before any planned dataset: with fewer than 10 patients no verdict is given ("too few patients"); the CI is still printed. Reason: first run on 2 published case series showed a patient bootstrap with 2 patients is meaningless. Also, `proportional` gives no prediction after a 0 mg day (it divided by zero).

@@ -62,6 +62,7 @@ Open questions and the data still missing are in `docs/gaps.md`.
 
 ## Files
 
+- `dosing/published_cases.md` the dosing rules on 2 real patients from published case reports (no verdict possible; the one clean series favours doing nothing over every fitted rule).
 - `dosing/` re-analysis of the CURATE.AI randomized trial (per-patient source data) and the dosing-rule head-to-head on virtual patients.
 - `scripts/` R runners: `sim_tacrolimus.R` (needs R + posologyr), `run_decrease.R` (needs R + DECREASE dependencies), `fetch_open_data.sh`.
 - `outreach/` kit for a transplant unit to test the dosing rules on its own de-identified records: one-page proposal, 4-column data template, ethics notes, `scripts/analyse_unit_data.R`, and a demo report on virtual patients.
