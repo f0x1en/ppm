@@ -64,8 +64,9 @@ Open questions and the data still missing are in `docs/gaps.md`.
 
 - `dosing/` re-analysis of the CURATE.AI randomized trial (per-patient source data) and the dosing-rule head-to-head on virtual patients.
 - `scripts/` R runners: `sim_tacrolimus.R` (needs R + posologyr), `run_decrease.R` (needs R + DECREASE dependencies), `fetch_open_data.sh`.
+- `outreach/` kit for a transplant unit to test the dosing rules on its own de-identified records: one-page proposal (English, Persian), 4-column data template, ethics notes, `scripts/analyse_unit_data.R`, and a demo report on virtual patients.
 - `qpop/` QPOP re-analysis notebooks with interactive plots (3D surfaces rotate; sliders switch views).
-- `docs/curate_notes.md` notes on the five CURATE.AI dosing studies.
+- `docs/curate_notes.md` notes on the six CURATE.AI dosing studies.
 - `docs/sources.md` every paper used, and how much of it was read.
 - `docs/mm2018_notes.md` page-referenced notes on the myeloma paper.
 - `docs/gaps.md` what cannot be checked yet, and how to get it.

@@ -292,3 +292,14 @@ def test_tacrolimus_rules():
     assert space["PAIRED"][("drift", "quadratic", "linear")][1] > 0   # significantly worse with drift
     assert space["PAIRED"][("calibrated", "bayes", "linear")][2] < 0   # Bayesian better in the realistic scenario
     assert abs(far.loc["calibrated", "linear"] - 0.242) < 0.05         # near the real trial arm (24.2%)
+
+
+UNIT = Path(__file__).parent.parent / "outreach" / "demo_report" / "summary.csv"
+
+
+def test_unit_demo_report():
+    import pandas as pd
+    s = pd.read_csv(UNIT).set_index("rule")
+    assert list(s.index) == ["same", "proportional", "linear2", "quadratic", "bayes"]
+    assert not s.isna().any().any() and (s.n_common_days == s.n_common_days.iloc[0]).all()
+    assert s.rmse["bayes"] < s.rmse["same"] < s.rmse["linear2"]   # virtual patients: bayes favoured by construction
