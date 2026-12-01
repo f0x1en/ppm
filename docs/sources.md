@@ -29,7 +29,7 @@ Every QPOP paper above comes from the same research group; no independent replic
 | Indication | Paper | Read | Usable numbers |
 |---|---|---|---|
 | Tacrolimus, liver transplant, RCT | Khong et al., Nat Commun 2025, doi 10.1038/s41467-025-59739-6 (CC BY), NCT03527238 | full text + Supplementary Information (protocol) + source data | per-patient outcomes for 56 patients (`data/khong2025_tacrolimus_rct_source_data.csv`) |
-| Tacrolimus, paediatric liver transplant, retrospective | Tan et al., Adv Ther 2023, doi 10.1002/adtp.202300236 | not yet | - |
+| Tacrolimus, paediatric liver transplant, retrospective | Tan et al., Adv Ther 2023, doi 10.1002/adtp.202300236; preprint doi 10.1101/2022.11.24.22282708 (CC BY-ND) | preprint full text (journal version blocked) | summary numbers only, see `docs/curate_notes.md`; no per-patient data |
 | Warfarin, retrospective | Gan et al., Bioeng Transl Med 2025, doi 10.1002/btm2.10757, PMC12079355 | full text | see `docs/curate_notes.md` |
 | Solid-tumour chemotherapy (PRECISE) | Blasiak et al., NPJ Precis Oncol 2025, doi 10.1038/s41698-025-00835-7, PMC11845749 | full text | see `docs/curate_notes.md` |
 | Waldenström macroglobulinemia (PRECISE) | Blasiak et al., npj Digit Med 2024, doi 10.1038/s41746-024-01195-5, PMC11350179 | full text | see `docs/curate_notes.md` |

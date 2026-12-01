@@ -42,13 +42,25 @@ Full re-analysis with the per-patient source data: `dosing/khong2025_rct_check.i
 - "Modeled potential time in therapeutic range with CURATE.AI was not significantly different from physician-guided dosing."
 - The abstract still calls CURATE.AI "clinically validated in a range of indications".
 
-## Pattern across the five studies
+## 6. Tacrolimus after paediatric liver transplant, retrospective (Tan et al., Adv Ther 2023; read as medRxiv preprint v1, doi 10.1101/2022.11.24.22282708, CC BY-ND)
 
-1. CURATE.AI comes in a **linear** and a **quadratic** variant. The quadratic has not been shown to beat the linear one: in warfarin the linear version predicted slightly better, and the only randomized trial used the linear variant.
+The published version (doi 10.1002/adtp.202300236) could not be downloaded (publisher bot check); numbers below are from the preprint and may differ from the journal version.
+
+- **Linear variant**: 2 dose-trough pairs in a rolling window, lowest 0.5 mg step whose line hits 8-10 ng/mL. No quadratic was tried.
+- 16 children, one centre, records 2011-2020. Excluded deaths, re-transplants and "complex clinical scenarios". Prediction metrics use 13 of 16 (3 had fewer than 3 predictions).
+- Prediction on 121 days: mean error 0.19 ± 2.75 ng/mL, RMSE 2.75. Only **47.1%** of predictions inside the paper's own acceptable band (-1.5 to +2 ng/mL); 28.1% over, 24.8% under.
+- Comparison with Song et al. (13 ML models) sets CURATE.AI's **median** absolute error (1.80) against Song's **mean** (2.01) on another dataset: not like for like.
+- No patient was dosed by CURATE.AI. "Projected" troughs come from the same linear line whose predictions miss the band on 53% of days, so the benefit estimate assumes the model it is testing.
+- Projected outcomes: first day in range median 4 vs 7 (p = 0.03, Wilcoxon, n = 15); days in range 29.2% vs 23.9% (p = 0.10, not significant); 9 patients better, 3 same, **4 worse**.
+- Data and code "on reasonable request" only.
+
+## Pattern across the six studies
+
+1. CURATE.AI comes in a **linear** and a **quadratic** variant. The quadratic has not been shown to beat the linear one: in warfarin the linear version predicted slightly better, the only randomized trial used the linear variant, and the paediatric tacrolimus study used linear only.
 2. **Calibration is the bottleneck**: 3 of 18 (hypertension/diabetes), 3 of 10 (chemotherapy) reached the dosing stage.
 3. **No outcome benefit over usual care has been shown with the quadratic model.** Agreement with physicians and "feasibility" are the main reported results.
 4. All studies are by the developers, small, mostly single-centre and unblinded.
 
 ## Not yet read
 
-Tan et al. 2023 (paediatric tacrolimus, retrospective), Wang et al. 2026 (hypertension pilot RCT, conference abstract only).
+Wang et al. 2026 (hypertension pilot RCT, conference abstract only).
